@@ -26,5 +26,10 @@ pipeline {
                 sh 'docker images'
             }
         }
+        stage('Kubernetes Deploy') {
+            steps {
+                sh 'kubectl apply -f k8s/'
+                  }
+       }
     }
 }
