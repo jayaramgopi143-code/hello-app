@@ -26,10 +26,18 @@ pipeline {
                 sh 'docker images'
             }
         }
-        stage('Kubernetes Deploy') {
+       
+        stage('Kubernetes Deploy Simulation') {
             steps {
-                sh 'kubectl apply -f k8s/'
+                echo 'Deploying application to Kubernetes'
+
+                sh 'kubectl apply --dry-run=client -f k8s/deployment.yaml'
+                sh 'kubectl apply --dry-run=client -f k8s/service.yaml'
+
+                echo 'Deployment simulation successful'
                   }
-       }
+                }
+
+       
     }
 }
